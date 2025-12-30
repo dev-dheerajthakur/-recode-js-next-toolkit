@@ -1,0 +1,365 @@
+
+/* ================================ */
+/* header.module.css */
+/* ================================ */
+
+.header {
+  /* position: fixed;
+  top: 0;
+  left: 0;
+  right: 0; */
+  background: #1e1e1e;
+  border-bottom: 1px solid #333;
+  z-index: 1000;
+  padding-top: env(safe-area-inset-top);
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  gap: 24px;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  transition: color 0.3s;
+  flex-shrink: 0;
+}
+
+.logo:hover {
+  color: #e5e5e5;
+}
+
+.logoIcon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a2a;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.logoText {
+  white-space: nowrap;
+}
+
+/* Desktop Navigation */
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: center;
+}
+
+.navLink {
+  padding: 8px 16px;
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  color: #e5e5e5;
+  background: #2a2a2a;
+}
+
+.navLinkActive {
+  color: #ffffff;
+  background: #2a2a2a;
+  font-weight: 600;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.iconButton {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  background: #2a2a2a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.iconButton:hover {
+  background: #333;
+  color: #e5e5e5;
+  border-color: #444;
+}
+
+.iconButton svg {
+  width: 20px;
+  height: 20px;
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+}
+
+.userProfile {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  background: #2a2a2a;
+  border: 2px solid #333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.avatar:hover {
+  border-color: #444;
+  color: #e5e5e5;
+}
+
+.avatar svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Mobile Menu Button */
+.mobileMenuButton {
+  display: none;
+  width: 40px;
+  height: 40px;
+  background: #2a2a2a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.mobileMenuButton:hover {
+  background: #333;
+  color: #e5e5e5;
+  border-color: #444;
+}
+
+.mobileMenuButton svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Mobile Navigation */
+.mobileNav {
+  display: none;
+  flex-direction: column;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out;
+  background: #1a1a1a;
+  border-top: 1px solid #333;
+}
+
+.mobileNavOpen {
+  max-height: 400px;
+}
+
+.mobileNavLink {
+  padding: 16px 24px;
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s;
+  border-left: 3px solid transparent;
+}
+
+.mobileNavLink:hover {
+  color: #e5e5e5;
+  background: #2a2a2a;
+}
+
+.mobileNavLinkActive {
+  color: #ffffff;
+  background: #2a2a2a;
+  border-left-color: #ffffff;
+  font-weight: 600;
+}
+
+/* @media (min-width: 1280px) {
+  .header {
+    left: 280px;
+  }
+} */
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .desktopNav {
+    display: none;
+  }
+
+  .mobileMenuButton {
+    display: flex;
+  }
+
+  .mobileNav {
+    display: flex;
+  }
+
+  .container {
+    padding: 12px 20px;
+  }
+
+  .logoText {
+    font-size: 18px;
+  }
+
+  .iconButton {
+    width: 36px;
+    height: 36px;
+  }
+
+  .iconButton svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .avatar svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 10px 16px;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 16px;
+    gap: 8px;
+  }
+
+  .logoIcon {
+    width: 28px;
+    height: 28px;
+    padding: 5px;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .iconButton {
+    width: 32px;
+    height: 32px;
+  }
+
+  .iconButton svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .avatar svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .badge {
+    font-size: 9px;
+    padding: 1px 5px;
+    min-width: 16px;
+  }
+
+  .mobileNavLink {
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding: 8px 12px;
+  }
+
+  .logoText {
+    display: none;
+  }
+
+  .iconButton:first-of-type {
+    display: none;
+  }
+}
+
+/* Add padding to body to prevent content being hidden behind header */
+/* Add this to your global CSS or layout */
+/*
+body {
+  padding-top: 70px;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding-top: 56px;
+  }
+}
+*/

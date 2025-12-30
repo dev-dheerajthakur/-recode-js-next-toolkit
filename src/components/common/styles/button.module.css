@@ -1,0 +1,141 @@
+/* ============================
+   BASE BUTTON
+   ============================ */
+
+.button {
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  border: 2px solid transparent;
+  background: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, transform 0.1s ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ============================
+   COLOR VARIANTS (TOKENS)
+   ============================ */
+
+.primary {
+  --btn-color: #2563eb;
+  --btn-text: #ffffff;
+}
+
+.success {
+  --btn-color: #16a34a;
+  --btn-text: #ffffff;
+}
+
+.warning {
+  --btn-color: #f59e0b;
+  --btn-text: #000000;
+}
+
+.danger {
+  --btn-color: #dc2626;
+  --btn-text: #ffffff;
+}
+
+.secondary {
+  --btn-color: #e5e7eb;
+  --btn-text: #111827;
+}
+
+/* ============================
+   APPEARANCES
+   ============================ */
+
+/* FILLED */
+.filled {
+  background: var(--btn-color);
+  color: var(--btn-text);
+}
+
+.filled:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+/* OUTLINE */
+.outline {
+  background: transparent;
+  color: var(--btn-color);
+  border-color: var(--btn-color);
+}
+
+.outline:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* DOTTED */
+.dotted {
+  background: transparent;
+  color: var(--btn-color);
+  border: 2px dotted var(--btn-color);
+}
+
+.dotted:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* ============================
+   SIZES
+   ============================ */
+
+.sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.md {
+  height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+.lg {
+  height: 52px;
+  padding: 0 22px;
+  font-size: 16px;
+}
+
+/* ============================
+   LAYOUT
+   ============================ */
+
+.fullWidth {
+  width: 100%;
+}
+
+/* ============================
+   RESPONSIVE (MOBILE)
+   ============================ */
+
+@media (max-width: 480px) {
+  .md {
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .lg {
+    height: 56px;
+    font-size: 17px;
+  }
+}

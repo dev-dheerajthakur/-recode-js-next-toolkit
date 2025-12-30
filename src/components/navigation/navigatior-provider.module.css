@@ -1,0 +1,81 @@
+.container {
+  height: 100dvh;
+  width: 100dvw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header must not shrink */
+.container > *:first-child {
+  flex-shrink: 0;
+}
+
+.drawerWrapper {
+  flex: 1;
+  display: flex;
+  min-height: 0; /* REQUIRED */
+  overflow: hidden; /* lock wrapper */
+}
+
+/* Drawer must not shrink */
+.drawerWrapper > :first-child {
+  flex-shrink: 0;
+}
+
+.children {
+  flex: 1; /* take remaining space */
+  min-width: 0; /* REQUIRED for horizontal layouts */
+  min-height: 0; /* REQUIRED for vertical scrolling */
+  overflow-y: auto; /* scroll here */
+  overflow-x: hidden;
+}
+
+@media (max-width: 670px) {
+  .bottomTabActive {
+    padding-bottom: 60px;
+  }
+}
+
+
+
+/* ===========================
+   DESKTOP SCROLLBAR STYLING
+   =========================== */
+@media (hover: hover) and (pointer: fine) {
+  .children::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .children::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .children::-webkit-scrollbar-thumb {
+    background-color: rgba(120, 120, 120, 0.6);
+    border-radius: 8px;
+  }
+
+  .children::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(120, 120, 120, 0.9);
+  }
+
+  /* Firefox */
+  .children {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 120, 120, 0.6) transparent;
+  }
+}
+
+/* ===========================
+   MOBILE: HIDE SCROLLBAR
+   =========================== */
+@media (hover: none) and (pointer: coarse) {
+  .children {
+    scrollbar-width: none;        /* Firefox */
+  }
+
+  .children::-webkit-scrollbar {
+    display: none;                /* Chrome / Safari */
+  }
+}

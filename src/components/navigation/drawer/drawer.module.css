@@ -1,0 +1,327 @@
+
+/* ================================ */
+/* drawer.module.css */
+/* ================================ */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 1998;
+}
+
+.overlayActive {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  max-width: 300px;
+  /* max-width: 85vw; */
+  background: #1e1e1e;
+  border-right: 1px solid #333;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 1999;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.drawerOpen {
+  transform: translateX(0);
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 1px solid #333;
+}
+
+.drawerTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.closeButton svg {
+  width: 20px;
+  height: 20px;
+}
+
+.closeButton:hover {
+  background: #2a2a2a;
+  color: #ffffff;
+}
+
+.userSection {
+  padding: 24px 20px;
+  border-bottom: 1px solid #333;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.userAvatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.userAvatar svg {
+  width: 28px;
+  height: 28px;
+}
+
+.userInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.userName {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userEmail {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.drawerNav {
+  flex: 1;
+  padding: 16px 12px;
+}
+
+.drawerItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  margin-bottom: 4px;
+  text-decoration: none;
+  color: #9ca3af;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.drawerItem:hover {
+  background: #2a2a2a;
+  color: #e5e5e5;
+}
+
+.drawerItemActive {
+  background: #2a2a2a;
+  color: #ffffff;
+}
+
+.drawerIcon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.drawerItemActive .drawerIcon {
+  transform: scale(1.1);
+}
+
+.drawerLabel {
+  font-size: 15px;
+  font-weight: 500;
+  flex: 1;
+  transition: font-weight 0.3s ease;
+}
+
+.drawerItemActive .drawerLabel {
+  font-weight: 600;
+}
+
+.activeIndicator {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.drawerFooter {
+  padding: 16px 20px;
+  border-top: 1px solid #333;
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: 1px solid #333;
+  border-radius: 12px;
+  color: #9ca3af;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logoutButton svg {
+  width: 20px;
+  height: 20px;
+}
+
+.logoutButton:hover {
+  background: #2a2a2a;
+  border-color: #444;
+  color: #ffffff;
+}
+
+@media (min-width: 1280px) {
+  .overlay {
+    display: none;
+  }
+  .drawer {
+    transform: translateX(0);
+    position: relative;
+    flex: 1;
+  }
+  .childrenContainer {
+    transform: translateX(280px);
+    width: calc(100dvw - 280px);
+  }
+}
+/* Responsive Design */
+@media (max-width: 480px) {
+  .drawer {
+    width: 260px;
+  }
+
+  .drawerHeader {
+    padding: 16px;
+  }
+
+  .drawerTitle {
+    font-size: 18px;
+  }
+
+  .userSection {
+    padding: 20px 16px;
+    gap: 12px;
+  }
+
+  .userAvatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .userAvatar svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .userName {
+    font-size: 15px;
+  }
+
+  .userEmail {
+    font-size: 12px;
+  }
+
+  .drawerNav {
+    padding: 12px 8px;
+  }
+
+  .drawerItem {
+    padding: 10px 14px;
+    gap: 14px;
+  }
+
+  .drawerIcon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .drawerLabel {
+    font-size: 14px;
+  }
+
+  .drawerFooter {
+    padding: 12px 16px;
+  }
+
+  .logoutButton {
+    padding: 10px 14px;
+    font-size: 14px;
+    gap: 10px;
+  }
+
+  .logoutButton svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Custom Scrollbar */
+.drawer::-webkit-scrollbar {
+  width: 6px;
+}
+
+.drawer::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.drawer::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+.drawer::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}

@@ -1,0 +1,162 @@
+/* ================================ */
+/* bottomtab.module.css */
+/* ================================ */
+
+.bottomTab {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: #1e1e1e;
+  border-top: 1px solid #333;
+  z-index: 1000;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tabContainer {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 8px 0;
+}
+
+.tabItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 8px 12px;
+  text-decoration: none;
+  color: #9ca3af;
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  margin: 0 4px;
+  position: relative;
+  cursor: pointer;
+}
+
+.tabItem:hover {
+  background: #2a2a2a;
+  color: #e5e5e5;
+}
+
+.tabItemActive {
+  color: #ffffff;
+}
+
+.tabItemActive::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 0 0 3px 3px;
+}
+
+.tabIcon {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 4px;
+  transition: transform 0.3s ease;
+}
+
+.tabItemActive .tabIcon {
+  transform: scale(1.1);
+}
+
+.tabLabel {
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  transition: font-size 0.3s ease;
+}
+
+.tabItemActive .tabLabel {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .tabContainer {
+    padding: 6px 0;
+  }
+
+  .tabItem {
+    padding: 6px 8px;
+    margin: 0 2px;
+  }
+
+  .tabIcon {
+    width: 22px;
+    height: 22px;
+    margin-bottom: 3px;
+  }
+
+  .tabLabel {
+    font-size: 10px;
+  }
+
+  .tabItemActive .tabLabel {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .tabContainer {
+    padding: 4px 0;
+  }
+
+  .tabItem {
+    padding: 4px 6px;
+    margin: 0 1px;
+  }
+
+  .tabIcon {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 2px;
+  }
+
+  .tabLabel {
+    font-size: 9px;
+  }
+
+  .tabItemActive .tabLabel {
+    font-size: 10px;
+  }
+
+  .tabItemActive::before {
+    width: 30px;
+    height: 2px;
+  }
+}
+
+/* Hide on larger screens (optional) */
+@media (min-width: 769px) {
+  .bottomTab {
+    display: none;
+  }
+}
+
+/* Add padding to body to prevent content being hidden behind bottom tab */
+/* Add this to your global CSS or layout */
+/*
+body {
+  padding-bottom: 70px;
+}
+
+@media (min-width: 769px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+*/
